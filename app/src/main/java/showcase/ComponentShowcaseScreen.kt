@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.componentkit.ui.components.KitButton
 import com.example.componentkit.ui.components.KitButtonStyle
 import com.example.componentkit.ui.components.KitCard
+import com.example.componentkit.ui.components.KitSearchBar
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
@@ -33,6 +34,7 @@ fun ComponentShowcaseScreen(
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -46,6 +48,8 @@ fun ComponentShowcaseScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text("Component Kit", style = MaterialTheme.typography.headlineMedium)
+
+            KitSearchBar(value = query, onValueChange = { query = it })
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Dynamic color", Modifier.weight(1f))
